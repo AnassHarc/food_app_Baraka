@@ -1,0 +1,39 @@
+# Dependencies
+node_modules
+**/node_modules
+
+# Build output
+.next
+**/.next
+dist
+**/dist
+.turbo
+**/.turbo
+*.tsbuildinfo
+
+# Version control & tooling
+.git
+**/.git
+.github
+.vscode
+.idea
+
+# Local secrets and logs (runtime env is injected by Compose)
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+
+# Mobile / Expo artifacts (not needed by the web or API images)
+apps/mobile/.expo
+apps/mobile/web-build
+
+# Docs and status notes
+*.md
+!README.md
+DEVELOPMENT_STATUS.md
+
+# OS junk
+.DS_Store
+Thumbs.db

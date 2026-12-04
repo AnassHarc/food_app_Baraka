@@ -1,0 +1,36 @@
+{
+  "name": "baraka-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.6.2",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=backend --filter=web-customer --filter=web-business --filter=web-admin",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:prod": "docker compose -f docker-compose.prod.yml up -d --build",
+    "docker:prod:down": "docker compose -f docker-compose.prod.yml down",
+    "db:generate": "npm run generate --workspace @baraka/database",
+    "db:push": "npm run push --workspace @baraka/database",
+    "db:seed": "npm run seed --workspace @baraka/database",
+    "setup": "npm run db:generate && npm run db:push && npm run db:seed"
+  },
+  "devDependencies": {
+    "@prisma/client": "^6.19.3",
+    "prettier": "^3.0.0",
+    "prisma": "^6.19.3",
+    "turbo": "^2.5.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}

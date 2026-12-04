@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "installCommand": "npm install",
+  "buildCommand": "npm run db:generate --workspace @baraka/database && npm run build --workspace backend",
+  "builds": [
+    {
+      "src": "api/index.ts",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": "{src/**,libs/**,api/**,node_modules/.prisma/**,node_modules/@prisma/**}",
+        "excludeFiles": "node_modules/.prisma/client/*-windows*"
+      }
+    }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/index.ts" },
+    { "src": "/(.*)", "dest": "/api/index.ts" }
+  ],
+  "env": {
+    "DATABASE_URL": "@database-url",
+    "JWT_SECRET": "@jwt-secret",
+    "JWT_EXPIRES_IN": "7d",
+    "CORS_ORIGINS": "@cors-origins"
+  }
+}
