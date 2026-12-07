@@ -1,0 +1,33 @@
+"$schema" = "https://railway.com/railway.schema.json"
+
+# Baraka backend on Railway.
+# Set in Railway Dashboard (not always accepted from railway.toml):
+#   Service -> Source -> Root Directory = "."  (repo root)
+#   Service -> Build -> Dockerfile = "apps/backend/Dockerfile"  (or Build.dockerfilePath below)
+#
+# Build from repo root. This file sets builder + dockerfilePath + deploy.
+# If your repo was uploaded only from apps/backend, this Dockerfile cannot see libs/;
+# deploy repo root or use apps/backend/Dockerfile.railway if added.
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "apps/backend/Dockerfile"
+watchPatterns = [
+  "apps/backend/**",
+  "libs/database/**",
+  "libs/shared/**",
+  "package.json",
+  "package-lock.json",
+  "package-lock.json",
+  ".dockerignore",
+]
+
+[deploy]
+startCommand = "node apps/backend/dist/main.js"
+healthcheckPath = "/"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+
+# Optional schema sync on each deploy. Safe (never seed). Requires Prisma in image.
+preDeployCommand = ["npm run db:push"]
